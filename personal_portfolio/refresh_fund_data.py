@@ -19,12 +19,12 @@ OUTPUT = ROOT / "fund_positions_live.json"
 SHANGHAI = ZoneInfo("Asia/Shanghai")
 
 
-def fetch_latest_nav(code: str) -> tuple[float, str]:
+def fetch_nav_history(code: str) -> tuple[float, str, list[dict]]:
     params = urlencode(
         {
             "fundCode": code,
             "pageIndex": "1",
-            "pageSize": "5",
+            "pageSize": "60",
             "startDate": "",
             "endDate": "",
             "_": str(int(datetime.now().timestamp() * 1000)),
@@ -44,12 +44,18 @@ def fetch_latest_nav(code: str) -> tuple[float, str]:
     records = ((payload.get("Data") or {}).get("LSJZList")) or []
     if not records:
         raise ValueError("The NAV source returned no confirmed NAV records")
-    latest = max(records, key=lambda item: item.get("FSRQ", ""))
+    ordered = sorted(records, key=lambda item: item.get("FSRQ", ""))
+    latest = ordered[-1]
     nav = float(latest["DWJZ"])
     nav_date = str(latest["FSRQ"])
-    if nav <= 0 or not nav_date:
-        raise ValueError("The NAV source returned an invalid NAV record")
-    return nav, nav_date
+    history = [
+        {"date": str(item["FSRQ"]), "nav": float(item["DWJZ"])}
+        for item in ordered
+        if item.get("FSRQ") and item.get("DWJZ")
+    ]
+    if nav <= 0 or not nav_date or len(history) < 2:
+        raise ValueError("The NAV source returned insufficient confirmed NAV history")
+    return nav, nav_date, history
 
 
 def main() -> int:
@@ -67,11 +73,11 @@ def main() -> int:
             reference_date = row["reference_nav_date"].strip()
 
             try:
-                nav, nav_date = fetch_latest_nav(code)
+                nav, nav_date, history = fetch_nav_history(code)
                 status = "confirmed_nav"
                 note = None
             except (HTTPError, URLError, TimeoutError, ValueError, KeyError, json.JSONDecodeError) as exc:
-                nav, nav_date = reference_nav, reference_date
+                nav, nav_date, history = reference_nav, reference_date, []
                 status = "screenshot_reference"
                 note = str(exc)
                 errors.append({"code": code, "message": note})
@@ -90,6 +96,7 @@ def main() -> int:
                     "cost_basis": round(cost_basis, 2),
                     "nav": nav,
                     "nav_date": nav_date,
+                    "nav_history": history,
                     "market_value": market_value,
                     "pnl": pnl,
                     "pnl_pct": round(pnl_pct, 2),
