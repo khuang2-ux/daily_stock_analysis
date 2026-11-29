@@ -106,6 +106,11 @@ def main() -> int:
         "currency": "CNY",
         "source": "Eastmoney confirmed fund NAV history; screenshot snapshot used only if refresh fails",
         "status": "partial" if errors else "current",
+        "validation_note": (
+            "截圖顯示的資產總額與份額乘以淨值並非完全一致；此參考頁按份額乘以參考淨值計算。"
+            if errors
+            else None
+        ),
         "errors": errors,
         "totals": {
             "cost_basis": total_cost,
