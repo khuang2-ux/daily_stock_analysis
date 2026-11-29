@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1324">
+  <title>基金持倉看板</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1324;--panel:#131f35;--panel2:#192842;--line:#263854;--text:#edf3ff;--muted:#a7b7d0;--accent:#8bb7ff;--up:#ff7b7b;--down:#50d6a3;--warn:#ffc66e}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 420px at 5% -10%,#1c3760 0%,transparent 60%),var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{max-width:1120px;margin:0 auto;padding:32px 24px 56px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+    h1{font-size:clamp(26px,4vw,38px);margin:0 0 6px;letter-spacing:.01em}.sub,.muted{color:var(--muted)}.sub{margin:0}.tag{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:13px}
+    .alert{display:none;background:#392b1b;border:1px solid #6f5129;color:#ffe0ad;padding:12px 14px;border-radius:12px;margin:0 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+    .label{font-size:13px;color:var(--muted);margin-bottom:8px}.value{font-size:clamp(21px,3vw,29px);font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.small{font-size:13px;color:var(--muted);margin-top:6px}
+    .positive{color:var(--up)}.negative{color:var(--down)}.neutral{color:var(--text)}
+    .section{margin-top:24px}.section h2{font-size:19px;margin:0 0 12px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+    table{width:100%;border-collapse:collapse;min-width:900px}th,td{text-align:right;padding:14px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}th{font-size:12px;color:var(--muted);font-weight:600;background:#101b2e}tbody tr:last-child td{border-bottom:0}th:first-child,td:first-child{text-align:left;padding-left:16px}
+    .fund{font-weight:650;white-space:normal;min-width:220px}.code{font-size:12px;color:var(--muted);margin-top:3px}.status{display:inline-block;font-size:11px;border-radius:999px;padding:3px 8px;background:#18382f;color:#9ff0cd}.status.stale{background:#45351f;color:#ffdda0}
+    .alloc{display:grid;gap:14px}.alloc-row{display:grid;grid-template-columns:minmax(180px,1.4fr) 3fr auto;align-items:center;gap:12px}.bar{height:10px;background:#243651;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#679fff,#84e2cc);border-radius:99px}.amount{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+    .foot{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:16px}.foot p{margin:7px 0}.loading{padding:40px;text-align:center;color:var(--muted)}
+    @media(max-width:760px){main{padding:22px 14px 40px}.top{display:block}.tag{display:inline-block;margin-top:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:14px}.alloc-row{grid-template-columns:1fr auto}.bar{grid-column:1/-1;grid-row:2}.section{margin-top:20px}}
+    @media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.value{font-size:19px}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div><h1>基金持倉看板</h1><p class="sub">三筆基金持倉・人民幣計價・依最新可取得的確認淨值估算</p></div>
+    <div class="tag" id="updated">讀取資料中…</div>
+  </header>
+  <div class="alert" id="alert"></div>
+  <section class="grid" aria-label="組合摘要">
+    <article class="card"><div class="label">持倉市值</div><div class="value" id="total-value">—</div><div class="small">按持有份額 × 淨值計算</div></article>
+    <article class="card"><div class="label">投入成本</div><div class="value" id="total-cost">—</div><div class="small">截圖所示成本金額</div></article>
+    <article class="card"><div class="label">未實現損益</div><div class="value" id="total-pnl">—</div><div class="small" id="total-pct">—</div></article>
+    <article class="card"><div class="label">基金數量</div><div class="value" id="fund-count">—</div><div class="small">自選持倉</div></article>
+  </section>
+  <section class="section">
+    <h2>持倉明細</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>基金</th><th>持有份額</th><th>成本價</th><th>最新淨值</th><th>淨值日期</th><th>市值</th><th>未實現損益</th><th>報酬率</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="8" class="loading">正在載入基金資料…</td></tr></tbody>
+    </table></div>
+  </section>
+  <section class="section card">
+    <h2>資產配置</h2><div class="alloc" id="alloc"></div>
+  </section>
+  <footer class="foot">
+    <p id="source">資料來源：Eastmoney／天天基金歷史淨值介面；頁面由 GitHub Actions 定時更新。</p>
+    <p>顯示最新可取得的確認淨值，不是盤中估值；QDII 基金淨值可能有公布延遲。若資料來源無法連線，頁面會標示並暫用截圖中的參考淨值。</p>
+    <p>損益以「份額 × 淨值 − 截圖成本金額」計算，未重建歷史交易、分紅或費用，也不構成投資建議。</p>
+  </footer>
+</main>
+<script>
+(function(){
+  var fmt=function(n){return new Intl.NumberFormat('zh-CN',{style:'currency',currency:'CNY',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0)};
+  var num=function(n,d){return new Intl.NumberFormat('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}).format(Number(n)||0)};
+  var pct=function(n){return (Number(n)>0?'+':'')+num(n,2)+'%'};
+  var tone=function(n){return Number(n)>0?'positive':Number(n)<0?'negative':'neutral'};
+  var text=function(el,value){el.textContent=value};
+  fetch('./fund_positions_live.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('基金資料尚未產生');return r.json()}).then(function(data){
+    var positions=data.positions||[],totals=data.totals||{};
+    text(document.getElementById('updated'),'資料更新：'+(data.updated_at||'—'));
+    text(document.getElementById('total-value'),fmt(totals.market_value));
+    text(document.getElementById('total-cost'),fmt(totals.cost_basis));
+    var p=document.getElementById('total-pnl');text(p,fmt(totals.pnl));p.className='value '+tone(totals.pnl);
+    var tp=document.getElementById('total-pct');text(tp,pct(totals.pnl_pct));tp.className='small '+tone(totals.pnl);
+    text(document.getElementById('fund-count'),String(positions.length)+' 檔');
+    if(data.status!=='current'){
+      var alert=document.getElementById('alert');alert.style.display='block';
+      text(alert,'部分淨值未能更新，目前以截圖參考值計算：'+(data.errors||[]).map(function(e){return e.code}).join('、'));
+    }
+    var rows=document.getElementById('rows');rows.replaceChildren();
+    var alloc=document.getElementById('alloc');alloc.replaceChildren();
+    var maxValue=Math.max.apply(null,positions.map(function(x){return Number(x.market_value)||0}).concat([1]));
+    positions.forEach(function(x){
+      var tr=document.createElement('tr');
+      var fields=[
+        '<strong>'+x.name+'</strong><div class="code">'+x.code+'</div>',
+        num(x.units,2),
+        num(x.cost_per_unit,4),
+        num(x.nav,4),
+        x.nav_date||'—',
+        fmt(x.market_value),
+        fmt(x.pnl),
+        pct(x.pnl_pct)
+      ];
+      fields.forEach(function(v,i){var td=document.createElement('td');if(i===0){td.className='fund';td.innerHTML=v}else{td.textContent=v;if(i===6)td.className=tone(x.pnl)}tr.appendChild(td)});
+      var statusCell=document.createElement('td');
+      var badge=document.createElement('span');badge.className='status'+(x.data_status==='confirmed_nav'?'':' stale');
+      badge.textContent=x.data_status==='confirmed_nav'?'確認淨值':'截圖參考值';statusCell.appendChild(badge);
+      tr.children[4].appendChild(document.createTextNode(' '));tr.children[4].appendChild(badge);
+      rows.appendChild(tr);
+      var row=document.createElement('div');row.className='alloc-row';
+      var label=document.createElement('div');label.textContent=x.name+'（'+x.code+'）';
+      var bar=document.createElement('div');bar.className='bar';var fill=document.createElement('span');fill.style.width=Math.max(2,(Number(x.market_value)||0)/maxValue*100)+'%';bar.appendChild(fill);
+      var amount=document.createElement('div');amount.className='amount';amount.textContent=fmt(x.market_value);
+      row.appendChild(label);row.appendChild(bar);row.appendChild(amount);alloc.appendChild(row);
+    });
+    if(!positions.length){var tr=document.createElement('tr');var td=document.createElement('td');td.colSpan=8;td.className='loading';td.textContent='目前沒有持倉資料';tr.appendChild(td);rows.appendChild(tr)}
+  }).catch(function(e){var rows=document.getElementById('rows');rows.replaceChildren();var tr=document.createElement('tr');var td=document.createElement('td');td.colSpan=8;td.className='loading';td.textContent='無法載入看板資料：'+e.message;tr.appendChild(td);rows.appendChild(tr);document.getElementById('updated').textContent='資料尚未更新'});
+})();
+</script>
+</body>
+</html>
