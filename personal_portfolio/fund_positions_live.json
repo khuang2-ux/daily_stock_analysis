@@ -3,6 +3,7 @@
   "currency": "CNY",
   "source": "Screenshot reference NAVs; awaiting first scheduled refresh from Eastmoney",
   "status": "partial",
+  "validation_note": "截圖顯示的資產總額與份額乘以淨值並非完全一致；此參考頁按份額乘以參考淨值計算。",
   "errors": [
     {"code": "021277", "message": "Dashboard has not yet run the NAV refresh workflow"},
     {"code": "012733", "message": "Dashboard has not yet run the NAV refresh workflow"},
