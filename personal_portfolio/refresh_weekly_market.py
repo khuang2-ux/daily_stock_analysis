@@ -160,21 +160,30 @@ def main() -> int:
             macro_errors.append({"series":series_id,"message":str(exc)[:180]})
     fred_check = {"status":"unavailable"}
     sp = next((x for x in assets if x["symbol"]=="^GSPC"),None)
-    fred_sp = fred_raw.get("SP500")
-    if sp and fred_sp and len(fred_sp)>1:
-        fred_week = (fred_sp[-1]["value"]/fred_sp[-2]["value"]-1)*100
-        difference = abs((sp["week_pct"] or 0)-fred_week)
-        fred_check={"status":"一致" if difference<=0.5 else "來源差異","yahoo_week_pct":round(sp["week_pct"] or 0,2),
-                    "fred_week_pct":round(fred_week,2),"difference_pp":round(difference,2),"source":"Yahoo Finance vs FRED SP500"}
-    else:
-        try:
-            fred_raw["SP500"]=fred_series("SP500")
-            rows=fred_raw["SP500"]
-            if len(rows)>1:
-                fred_week=(rows[-1]["value"]/rows[-2]["value"]-1)*100
-                fred_check={"status":"available","fred_week_pct":round(fred_week,2),"source":"FRED SP500"}
-        except Exception as exc:
-            macro_errors.append({"series":"SP500","message":str(exc)[:180]})
+    try:
+        fred_rows=fred_series("SP500")
+        grouped={}
+        for row in fred_rows:
+            parsed=date.fromisoformat(row["date"])
+            iso=parsed.isocalendar()
+            grouped[f"{iso.year}-W{iso.week:02d}"]=row
+        ordered_fred=[grouped[key] for key in sorted(grouped)]
+        if len(ordered_fred)>1:
+            current_week=sp.get("week") if sp else None
+            current=grouped.get(current_week) if current_week else ordered_fred[-1]
+            previous_index=ordered_fred.index(current)-1 if current in ordered_fred else len(ordered_fred)-2
+            previous=ordered_fred[previous_index] if previous_index>=0 else None
+            if current and previous and sp:
+                fred_week=(current["value"]/previous["value"]-1)*100
+                difference=abs((sp["week_pct"] or 0)-fred_week)
+                fred_check={"status":"一致" if difference<=0.5 else "來源差異",
+                    "yahoo_week_pct":round(sp["week_pct"] or 0,2),"fred_week_pct":round(fred_week,2),
+                    "difference_pp":round(difference,2),"week":current_week,
+                    "source":"Yahoo Finance vs FRED SP500, same ISO week"}
+            else:
+                fred_check={"status":"週期未對齊","source":"FRED SP500"}
+    except Exception as exc:
+        macro_errors.append({"series":"SP500","message":str(exc)[:180]})
     vix=next((x for x in assets if x["symbol"]=="^VIX"),None)
     sentiment=[outlook("A股",assets),outlook("美股",assets,vix)]
     result={"updated_at":generated_at,"status":"partial" if errors or macro_errors else "current",
