@@ -1,0 +1,67 @@
+{
+  "updated_at": "2026-11-29",
+  "currency": "CNY",
+  "source": "Screenshot reference NAVs; awaiting first scheduled refresh from Eastmoney",
+  "status": "partial",
+  "errors": [
+    {"code": "021277", "message": "Dashboard has not yet run the NAV refresh workflow"},
+    {"code": "012733", "message": "Dashboard has not yet run the NAV refresh workflow"},
+    {"code": "020722", "message": "Dashboard has not yet run the NAV refresh workflow"}
+  ],
+  "totals": {
+    "cost_basis": 29000.00,
+    "market_value": 21222.94,
+    "pnl": -7777.06,
+    "pnl_pct": -26.82
+  },
+  "positions": [
+    {
+      "instrument_type": "cn_mutual_fund",
+      "code": "021277",
+      "name": "廣發全球精選人民幣C",
+      "currency": "CNY",
+      "units": 957.41,
+      "cost_per_unit": 6.2669,
+      "cost_basis": 6000.00,
+      "nav": 4.7964,
+      "nav_date": "2026-11-26",
+      "market_value": 4592.12,
+      "pnl": -1407.88,
+      "pnl_pct": -23.46,
+      "data_status": "screenshot_reference",
+      "data_note": "Screenshot reference NAV; refresh before treating as current"
+    },
+    {
+      "instrument_type": "cn_mutual_fund",
+      "code": "012733",
+      "name": "易方達中證人工智能主題ETF聯接A",
+      "currency": "CNY",
+      "units": 5511.28,
+      "cost_per_unit": 2.0866,
+      "cost_basis": 11500.00,
+      "nav": 1.6216,
+      "nav_date": "2026-11-27",
+      "market_value": 8937.09,
+      "pnl": -2562.91,
+      "pnl_pct": -22.29,
+      "data_status": "screenshot_reference",
+      "data_note": "Screenshot reference NAV; refresh before treating as current"
+    },
+    {
+      "instrument_type": "cn_mutual_fund",
+      "code": "020722",
+      "name": "國壽安保數字經濟A",
+      "currency": "CNY",
+      "units": 4180.24,
+      "cost_per_unit": 2.7510,
+      "cost_basis": 11500.00,
+      "nav": 1.8405,
+      "nav_date": "2026-11-27",
+      "market_value": 7693.73,
+      "pnl": -3806.27,
+      "pnl_pct": -33.10,
+      "data_status": "screenshot_reference",
+      "data_note": "Screenshot reference NAV; refresh before treating as current"
+    }
+  ]
+}
