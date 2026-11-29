@@ -9,7 +9,7 @@ This folder contains the initial fund positions and a static dashboard for the p
 - `.github/workflows/fund-dashboard-pages.yml` builds and deploys the page on demand and on weekdays at 23:30 China Standard Time.
 - The checked-in JSON is the screenshot-based starting view; the workflow refreshes it before publishing.
 
-The dashboard uses confirmed NAV, not an intraday estimate. QDII funds can publish NAV later than domestic funds. If a fetch fails, the output marks that position as a screenshot reference instead of presenting it as current.
+The dashboard uses confirmed NAV, not an intraday estimate. QDII funds can publish NAV later than domestic funds. If a fetch fails, the output marks that position as a screenshot reference instead of presenting it as current. The screenshots' headline asset totals do not fully reconcile with units × displayed NAV, so the snapshot view intentionally recalculates value and P/L from units, NAV, and cost basis; the dashboard calls this out until a fresh NAV refresh succeeds.
 
 ## One-time GitHub Pages setup
 
