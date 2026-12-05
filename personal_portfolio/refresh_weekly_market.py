@@ -29,6 +29,9 @@ ASSETS = [
     {"market":"A股","group":"technology","name":"半導體 ETF 代理","symbol":"512480.SS","unit":"元","tz":SHANGHAI},
     {"market":"A股","group":"technology","name":"光伏 ETF 代理","symbol":"515790.SS","unit":"元","tz":SHANGHAI},
     {"market":"A股","group":"healthcare","name":"醫療 ETF 代理","symbol":"512170.SS","unit":"元","tz":SHANGHAI},
+    {"market":"A股","group":"banks","name":"銀行 ETF 代理（512800）","symbol":"512800.SS","unit":"元","tz":SHANGHAI},
+    {"market":"A股","group":"chemicals","name":"化工 ETF 代理（159870）","symbol":"159870.SZ","unit":"元","tz":SHANGHAI},
+    {"market":"A股","group":"consumer","name":"消費 ETF 代理（159928）","symbol":"159928.SZ","unit":"元","tz":SHANGHAI},
     {"market":"A股","group":"index","name":"滬深300","symbol":"000300.SS","unit":"點","tz":SHANGHAI},
     {"market":"A股","group":"flow_proxy","name":"上證50ETF（申贖觀察）","symbol":"510050.SS","unit":"元","tz":SHANGHAI},
     {"market":"A股","group":"flow_proxy","name":"滬深300ETF華泰柏瑞（申贖觀察）","symbol":"510300.SS","unit":"元","tz":SHANGHAI},
@@ -46,6 +49,10 @@ ASSETS = [
     {"market":"美股","group":"cyclical","name":"金融 ETF","symbol":"XLF","unit":"美元","tz":NEW_YORK},
     {"market":"美股","group":"cyclical","name":"能源 ETF","symbol":"XLE","unit":"美元","tz":NEW_YORK},
     {"market":"美股","group":"cyclical","name":"原物料 ETF","symbol":"XLB","unit":"美元","tz":NEW_YORK},
+    {"market":"美股","group":"banks","name":"銀行 ETF 代理（SPDR S&P Bank ETF）","symbol":"KBE","unit":"美元","tz":NEW_YORK},
+    {"market":"美股","group":"chemicals","name":"材料／化工 ETF 代理","symbol":"XLB","unit":"美元","tz":NEW_YORK},
+    {"market":"美股","group":"consumer","name":"非必需消費 ETF 代理","symbol":"XLY","unit":"美元","tz":NEW_YORK},
+    {"market":"美股","group":"consumer","name":"必需消費 ETF 代理","symbol":"XLP","unit":"美元","tz":NEW_YORK},
     {"market":"跨市場","group":"reference","name":"黃金 ETF 代理","symbol":"GLD","unit":"美元","tz":NEW_YORK},
     {"market":"跨市場","group":"reference","name":"美國公債 ETF 代理","symbol":"TLT","unit":"美元","tz":NEW_YORK},
     {"market":"美股","group":"sentiment","name":"VIX 波動率指數","symbol":"^VIX","unit":"點","tz":NEW_YORK},
@@ -121,7 +128,7 @@ def fred_series(series_id: str) -> list[dict]:
 
 def outlook(market: str, items: list[dict], vix: dict | None = None) -> dict:
     indices = [x for x in items if x["market"] == market and x["group"] == "index" and x.get("week_pct") is not None]
-    sectors = [x for x in items if x["market"] == market and x["group"] in {"technology","healthcare","defensive","cyclical"} and x.get("week_pct") is not None]
+    sectors = [x for x in items if x["market"] == market and x["group"] in {"technology","healthcare","defensive","cyclical","banks","chemicals","consumer"} and x.get("week_pct") is not None]
     if not indices or not sectors:
         return {"market":market,"status":"資料不足","bias":"暫不判斷","confidence":"低","basis":"指數或板塊代理資料不足"}
     breadth = sum(x["week_pct"] > 0 for x in sectors) / len(sectors)
@@ -170,7 +177,7 @@ def build_market_sentiment(assets: list[dict]) -> dict:
     for market in ("A股", "美股"):
         market_items = [x for x in assets if x.get("market") == market]
         indices = [x for x in market_items if x.get("group") == "index"]
-        sectors = [x for x in market_items if x.get("group") in {"technology","healthcare","defensive","cyclical"}]
+        sectors = [x for x in market_items if x.get("group") in {"technology","healthcare","defensive","cyclical","banks","chemicals","consumer"}]
         vix = next((x for x in market_items if x.get("group") == "sentiment" and x.get("symbol") == "^VIX"), None)
         week_sets = [set(p["week"] for p in x.get("history", [])) for x in indices + sectors]
         weeks = sorted(set.intersection(*week_sets)) if week_sets and all(week_sets) else []
@@ -303,6 +310,60 @@ def build_capital_flow_proxy(price_history: dict[str,list[dict]]) -> dict:
         "source":"SSE ETF total shares (after clearing) and Yahoo Finance same-day closing prices",
         "caveat":"這是五檔上交所寬基ETF的份額淨申贖估算，只代表觀察籃子；不能識別申購者是否政府或國家隊，也不等於整個A股的資金淨流入。申贖清單、份額拆分或合併、價格差異均可能影響估算。"}
 
+def _group_weekly_returns(items: list[dict], market: str, group: str) -> dict[str,float]:
+    """Mean weekly returns of the selected ETF proxies, keyed by ISO week."""
+    securities=[x for x in items if x.get("market")==market and x.get("group")==group]
+    by_week: dict[str,list[float]]={}
+    for security in securities:
+        history=sorted(security.get("history",[]),key=lambda row:row.get("week",""))
+        for previous,current in zip(history,history[1:]):
+            old,new=float(previous["close"]),float(current["close"])
+            if old:
+                by_week.setdefault(current["week"],[]).append((new/old-1)*100)
+    return {week:sum(values)/len(values) for week,values in by_week.items() if values}
+
+
+def build_strategy_cross_check(assets: list[dict], macro: list[dict]) -> dict:
+    """Compare recent sector-proxy co-movement with technology; not a forecast."""
+    sector_labels={"banks":"銀行","chemicals":"化工／材料","consumer":"消費",
+        "healthcare":"醫療保健","defensive":"防禦型板塊","cyclical":"週期型板塊"}
+    markets=[]
+    for market in ("A股","美股"):
+        tech=_group_weekly_returns(assets,market,"technology")
+        rows=[]
+        for group,label in sector_labels.items():
+            sector=_group_weekly_returns(assets,market,group)
+            weeks=sorted(set(tech)&set(sector))
+            pairs=[(tech[w],sector[w]) for w in weeks][-13:]
+            if len(pairs)<8:
+                rows.append({"group":group,"name":label,"samples":len(pairs),"correlation_13w":None,
+                    "tech_return_13w_pct":None,"sector_return_13w_pct":None,"relative_pp":None,
+                    "signal":"共同週資料不足","data_status":"partial"})
+                continue
+            tech_series=[pair[0] for pair in pairs]
+            sector_series=[pair[1] for pair in pairs]
+            correlation=None if statistics.pstdev(tech_series)==0 or statistics.pstdev(sector_series)==0 else statistics.correlation(tech_series,sector_series)
+            tech_total=100*(math.prod(1+value/100 for value in tech_series)-1)
+            sector_total=100*(math.prod(1+value/100 for value in sector_series)-1)
+            relative=sector_total-tech_total
+            if correlation is None: signal="相關性無法計算"
+            elif correlation<-.15: signal="近期同向性偏低，或具分散作用"
+            elif correlation<.35: signal="近期關聯較低，觀察分散效果"
+            elif relative>0: signal="近期與科技較同向，但相對跑贏"
+            else: signal="近期與科技同向，未呈現明顯對沖"
+            rows.append({"group":group,"name":label,"samples":len(pairs),
+                "correlation_13w":round(correlation,3) if correlation is not None else None,
+                "tech_return_13w_pct":round(tech_total,2),"sector_return_13w_pct":round(sector_total,2),
+                "relative_pp":round(relative,2),"signal":signal,"data_status":"current"})
+        markets.append({"market":market,"sectors":rows,
+            "method":"最多使用最近13個共同週報酬觀察值；以分類ETF代理的週報酬計算Pearson相關，不代表因果、未來相關或實際基金持倉。"})
+    return {"updated_at":datetime.now(SHANGHAI).isoformat(timespec="seconds"),"markets":markets,
+        "limitations":["科技曝險以半導體／太陽能ETF作為產業代理，不能代替基金完整持倉交集。",
+            "13週樣本偏短，相關性會隨利率、政策與市場制度改變；負相關不保證能避險。",
+            "美股化工使用材料ETF代理，持倉也包含金屬、礦業、包裝等材料公司。",
+            "政治／地緣事件無可靠的免費即時量化序列，需查看官方公告與公司揭露後再判斷。"]}
+
+
 def main() -> int:
     generated_at = datetime.now(SHANGHAI).isoformat(timespec="seconds")
     assets, errors = [], []
@@ -359,10 +420,11 @@ def main() -> int:
     sentiment=[outlook("A股",assets),outlook("美股",assets,vix)]
     market_sentiment=build_market_sentiment(assets)
     capital_flow=build_capital_flow_proxy(price_history)
+    strategy_cross_check=build_strategy_cross_check(assets,macro)
     result={"updated_at":generated_at,"status":"partial" if errors or macro_errors else "current",
             "source_policy":"市場行情：Yahoo Finance；宏觀序列：FRED。單一來源與代理指標均會明示。",
             "assets":assets,"macro":macro,"sentiment_and_scenarios":sentiment,
-            "market_sentiment":market_sentiment,"capital_flow":capital_flow,
+            "market_sentiment":market_sentiment,"capital_flow":capital_flow,"strategy_cross_check":strategy_cross_check,
             "cross_check":{"sp500":fred_check},"errors":errors,"macro_errors":macro_errors}
     OUTPUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Wrote "+str(OUTPUT))
