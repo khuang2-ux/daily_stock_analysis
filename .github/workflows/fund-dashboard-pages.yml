@@ -36,7 +36,7 @@ jobs:
       - name: Refresh cross-market weekly indicators
         run: python personal_portfolio/refresh_weekly_market.py
       - name: Validate dashboard data files
-        run: python -c "import json,pathlib; [json.loads(pathlib.Path(p).read_text(encoding='utf-8')) for p in ['personal_portfolio/fund_positions_live.json', 'personal_portfolio/weekly_market_data.json']]"
+        run: python -c "import json,pathlib; [json.loads(pathlib.Path(p).read_text(encoding='utf-8')) for p in ['personal_portfolio/fund_positions_live.json', 'personal_portfolio/weekly_market_data.json', 'personal_portfolio/monthly_opportunities.json']]"
       - name: Upload dashboard artifact
         uses: actions/upload-pages-artifact@v3
         with:
