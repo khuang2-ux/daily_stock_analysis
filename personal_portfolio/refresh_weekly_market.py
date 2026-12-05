@@ -208,13 +208,13 @@ def build_market_sentiment(assets: list[dict]) -> dict:
             if market == "美股" and vix_value is not None:
                 score += 4 if vix_value < 15 else (-12 if vix_value >= 30 else (-6 if vix_value >= 25 else 0))
             score = round(max(0,min(100,score)))
-            history.append({"week":week,"date":week,"score":score,"label":sentiment_label(score),
+            history.append({"week":week,"date":week,"week_status":("未完週" if week==weeks[-1] and any(x.get("week_status")=="未完週" for x in indices+sectors) else "完整週"),"score":score,"label":sentiment_label(score),
                 "avg_index_week_pct":round(avg_index,2),"sector_breadth_pct":round(breadth*100,1),
                 "realized_volatility_pct":round(volatility,2),"vix":round(vix_value,2) if vix_value is not None else None})
         latest = history[-1] if history else None
         result.append({"market":market,"status":"current" if latest else "資料不足",
             "score":latest["score"] if latest else None,"label":latest["label"] if latest else "暫無可判讀情緒",
-            "date":latest["date"] if latest else None,"components":latest,
+            "date":latest["date"] if latest else None,"week_status":latest["week_status"] if latest else None,"components":latest,
             "history":history[-12:],
             "method":"週度指數方向、所列板塊上漲比例、指數週波動；美股另含VIX。0–100為規則代理，不是問卷調查。",
             "source":"Yahoo Finance chart data"})
@@ -288,14 +288,15 @@ def build_capital_flow_proxy(price_history: dict[str,list[dict]]) -> dict:
         except Exception as exc:
             errors.append({"code":fund["code"],"message":str(exc)[:180]})
     observed=[x for x in funds if x.get("flow_estimate_100m") is not None]
-    current_date=max((x["latest_date"] for x in funds),default=None)
+    share_date=max((x["latest_date"] for x in funds),default=None)
     history=[]
     for day,values in sorted(daily.items())[-10:]:
         history.append({"date":day,"net_estimate_100m":round(values["net_estimate_100m"],2),
             "fund_count":values["fund_count"],"complete":values["fund_count"]==len(FLOW_ETFS)})
-    status="unavailable" if not funds else ("partial" if errors or len(observed)<len(FLOW_ETFS) else "current")
+    latest_dates={x["latest_date"] for x in funds if x.get("latest_date")}
+    status="unavailable" if not funds else ("partial" if errors or len(observed)<len(FLOW_ETFS) or len(latest_dates)!=1 else "current")
     return {"status":status,"updated_at":datetime.now(SHANGHAI).isoformat(timespec="seconds"),
-        "date":current_date,"funds":funds,"history":history,
+        "date":history[-1]["date"] if history else None,"share_date":share_date,"funds":funds,"history":history,
         "latest_net_estimate_100m":history[-1]["net_estimate_100m"] if history else None,
         "latest_count":history[-1]["fund_count"] if history else 0,
         "tracked_count":len(FLOW_ETFS),"errors":errors,
