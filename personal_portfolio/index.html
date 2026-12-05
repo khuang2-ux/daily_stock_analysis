@@ -88,7 +88,7 @@
     var moodRows=(data.market_sentiment&&data.market_sentiment.markets)||[];
     moodRows.forEach(function(m){
       var card=document.createElement('article');card.className='market-card';
-      var heading=document.createElement('strong');heading.textContent=m.market+'｜'+(m.date||'資料不足');card.appendChild(heading);
+      var heading=document.createElement('strong');heading.textContent=m.market+'｜'+(m.date||'資料不足')+'（'+(m.week_status||'週狀態未知')+'）';card.appendChild(heading);
       var score=document.createElement('div');score.className='mood-score';score.textContent=m.score==null?'—':String(m.score)+'/100';card.appendChild(score);
       var label=document.createElement('div');label.className='mood-label';label.textContent=m.label||'暫無可判讀情緒';card.appendChild(label);
       var detail=document.createElement('p');detail.className='small';var c=m.components||{};detail.textContent='大盤週變化 '+(c.avg_index_week_pct==null?'—':pct(c.avg_index_week_pct))+' · 板塊上漲比例 '+(c.sector_breadth_pct==null?'—':num(c.sector_breadth_pct,1)+'%')+' · 指數波動代理 '+(c.realized_volatility_pct==null?'—':num(c.realized_volatility_pct,2)+'%')+(c.vix==null?'':' · VIX '+num(c.vix,2));card.appendChild(detail);
