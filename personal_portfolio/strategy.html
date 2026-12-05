@@ -5,11 +5,44 @@
 <meta name="theme-color" content="#0b1324"><title>投資策略觀察｜基金看板</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1324;--panel:#131f35;--panel2:#192842;--line:#263854;--text:#edf3ff;--muted:#a7b7d0;--accent:#8bb7ff;--warn:#ffc66e;--green:#83dfbb;--red:#ff9d9d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 420px at 5% -10%,#1c3760 0%,transparent 60%),var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:28px 22px 54px}a{color:var(--accent)}h1{font-size:clamp(26px,4vw,36px);margin:0 0 5px}h2{font-size:20px;margin:0 0 12px}h3{font-size:17px;margin:0 0 8px}.muted,.sub,.small{color:var(--muted)}.sub{margin:0}.top{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:18px}.back{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:8px 12px;text-decoration:none}.notice{border:1px solid #6f5129;background:#392b1b;color:#ffe0ad;border-radius:13px;padding:13px 15px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{min-width:0;background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:17px}.section{margin-top:23px}.pill{font-size:12px;color:var(--accent);border:1px solid #385378;border-radius:999px;padding:3px 9px;white-space:nowrap}.head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.kv{margin:11px 0 0}.kv p{margin:6px 0}.label{color:var(--muted);font-size:13px}.flow{font-size:20px;font-weight:700}.ul{margin:8px 0 0;padding-left:20px}.ul li{margin:6px 0}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px}.table{width:100%;border-collapse:collapse;min-width:690px;background:var(--panel)}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}.table th{font-size:13px;color:var(--muted);background:#101b2e}.table tr:last-child td{border:0}.steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.num{color:var(--accent);font-size:13px;font-weight:700}.foot{font-size:13px;color:var(--muted);margin-top:24px;padding-top:15px;border-top:1px solid var(--line)}@media(max-width:760px){main{padding:20px 13px 38px}.grid,.steps{grid-template-columns:1fr}.top{align-items:flex-start}.card{padding:14px}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 420px at 5% -10%,#1c3760 0%,transparent 60%),var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:28px 22px 54px}a{color:var(--accent)}h1{font-size:clamp(26px,4vw,36px);margin:0 0 5px}h2{font-size:20px;margin:0 0 12px}h3{font-size:17px;margin:0 0 8px}.muted,.sub,.small{color:var(--muted)}.sub{margin:0}.top{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:18px}.back{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:8px 12px;text-decoration:none}.notice{border:1px solid #6f5129;background:#392b1b;color:#ffe0ad;border-radius:13px;padding:13px 15px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{min-width:0;background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:17px}.section{margin-top:23px}.pill{font-size:12px;color:var(--accent);border:1px solid #385378;border-radius:999px;padding:3px 9px;white-space:nowrap}.head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.kv{margin:11px 0 0}.kv p{margin:6px 0}.label{color:var(--muted);font-size:13px}.flow{font-size:20px;font-weight:700}.ul{margin:8px 0 0;padding-left:20px}.ul li{margin:6px 0}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px}.table{width:100%;border-collapse:collapse;min-width:690px;background:var(--panel)}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}.table th{font-size:13px;color:var(--muted);background:#101b2e}.table tr:last-child td{border:0}.steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.num{color:var(--accent);font-size:13px;font-weight:700}.foot{font-size:13px;color:var(--muted);margin-top:24px;padding-top:15px;border-top:1px solid var(--line)}.strategy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.strategy-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}.strategy-card h3{margin:0 0 8px}.strategy-card p{margin:7px 0}.strategy-card .big{font-size:23px;font-weight:750}.strategy-note{font-size:13px;color:var(--muted);margin:8px 0}.strategy-table{width:100%;border-collapse:collapse;min-width:760px;background:var(--panel)}.strategy-table th,.strategy-table td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}.strategy-table th{font-size:12px;color:var(--muted);background:#101b2e}.signal-pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:12px;color:var(--accent)}.source-links{display:flex;gap:8px;flex-wrap:wrap}.source-links a{border:1px solid var(--line);border-radius:999px;padding:5px 9px;text-decoration:none;font-size:13px}.risk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.risk-item{padding:12px;border-radius:12px;background:#101b2e;border:1px solid var(--line)}.strategy-loading{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}@media(max-width:760px){main{padding:20px 13px 38px}.grid,.steps{grid-template-columns:1fr}.top{align-items:flex-start}.card{padding:14px}}
 </style></head>
 <body><main>
 <header class="top"><div><h1>投資策略觀察</h1><p class="sub">以投資論點、資金與風險訊號追蹤持倉；不是自動買賣訊號。</p></div><a class="back" href="./">返回持倉看板</a></header>
 <div class="notice"><strong>資料界線：</strong>定期報告中的申購贖回以「基金份額」呈現，不等於即時現金流；基金經理與前十大持倉也可能在報告日之間變動。所有訊號須連同資料日期和來源閱讀。</div>
+<section class="section card" aria-labelledby="strategy-engine-title">
+<h2 id="strategy-engine-title">國際交叉驗證與持倉策略邏輯</h2>
+<p class="strategy-note" id="strategy-data-updated">讀取最新週報資料中…</p>
+<p>判讀順序：先看全球利率、美元、通膨與市場情緒；再比對 A 股、美股指數和行業走勢；最後映射到三只基金的實際持倉與基金報告。先確認證據是否同向，再決定維持觀察、深入核對或暫停新增。這裡整理訊號，不自動下買賣結論。</p>
+<div class="strategy-grid" id="strategy-macro-cards"><div class="strategy-loading">正在載入利率、美元、通膨和情緒代理…</div></div>
+<div class="section"><h3>三只基金的風險傳導檢查</h3>
+<div class="tablewrap"><table class="strategy-table"><thead><tr><th>持倉</th><th>主要觀察因子</th><th>可能受益／受壓情境</th><th>下次要核對</th></tr></thead><tbody>
+<tr><td><strong>廣發全球精選股票 QDII C</strong><br>021277</td><td>美股與全球指數、美元匯率、全球持倉區域及產業、基金相對基準表現。</td><td>全球盈利擴張可能支持持倉；美元及海外市場波動會傳導至人民幣淨值。基金名稱不等於實際分散。</td><td>查看最新季報的國家、行業、前十大持股與基準；披露有時差。</td></tr>
+<tr><td><strong>易方達中證人工智能主題 ETF 聯接 A</strong><br>012733</td><td>AI 指數成分、半導體與算力需求、利率和估值、指數跟蹤誤差。</td><td>AI 資本開支與盈利兌現支持原論點；長期利率上升、出口限制或高估值回落會放大波動。</td><td>比較季報成分曝險、基金份額變化、跟蹤偏離；不要只看單周漲跌。</td></tr>
+<tr><td><strong>國壽安保數字經濟股票 A</strong><br>020722</td><td>基金經理與持倉變化、科技／半導體集中、前十大持股與 AI 基金重疊。</td><td>數字化投資與企業盈利改善可能支持持倉；若與 AI 基金重倉相似，表面上兩只基金可能實際押注同一風險。</td><td>取得最新季報持倉後核算重疊率、行業集中度、換手率和經理變更。</td></tr>
+</tbody></table></div>
+<p class="strategy-note">目前只能依基金名稱與策略判斷可能曝險；要精確量出三只基金持倉重疊，需使用各基金最新完整持倉披露。季報資料是滯後快照。</p>
+</div>
+<div class="section"><h3>科技以外板塊：近期分散效果與同向性</h3>
+<p class="strategy-note">以下用分類 ETF 代理，計算最多 13 個共同週報酬的相關性、累積報酬和相對科技表現。負相關只代表近期樣本同向性較低，不保證未來能對沖；這些代理也不等同你的基金持倉。</p>
+<div class="tablewrap"><table class="strategy-table"><thead><tr><th>市場／板塊</th><th>科技 13 週</th><th>板塊 13 週</th><th>相對科技</th><th>相關係數</th><th>共同週數</th><th>判讀</th></tr></thead><tbody id="strategy-sector-rows"><tr><td colspan="7" class="strategy-loading">載入板塊交叉資料…</td></tr></tbody></table></div>
+</div>
+<div class="section risk-grid">
+<article class="risk-item"><strong>利率與估值</strong><p>美國長期利率上行，通常會提高成長股估值的折現壓力；但銀行收益也取決於收益率曲線、存貸成本和壞帳，不能簡化成「利率上升＝銀行必漲」。</p></article>
+<article class="risk-item"><strong>化工與消費周期</strong><p>化工／材料主要受原料、能源、供需與產能周期影響；必需消費與非必需消費分別反映不同需求韌性。它們可能分散科技曝險，但不必然與科技反向。</p></article>
+<article class="risk-item"><strong>政治與供應鏈</strong><p>半導體出口規則、關稅、兩岸與全球供應鏈事件可能影響三只基金中不同公司。網站不把新聞情緒自動當成量化訊號，需核對政策原文與公司公告。</p></article>
+</div>
+<div class="section"><h3>宏觀與政策原始來源</h3><p class="strategy-note">每次策略檢視先確認公告日期、適用範圍，以及它是否真的影響基金持倉或企業收入。</p>
+<div class="source-links">
+<a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener">美國10年期利率</a>
+<a href="https://fred.stlouisfed.org/series/DTWEXBGS" target="_blank" rel="noopener">美元廣義指數</a>
+<a href="https://fred.stlouisfed.org/series/CPIAUCSL" target="_blank" rel="noopener">美國CPI</a>
+<a href="https://www.ndrc.gov.cn/" target="_blank" rel="noopener">中國發改委政策</a>
+<a href="https://www.mofcom.gov.cn/" target="_blank" rel="noopener">中國商務部公告</a>
+<a href="https://www.bis.gov/" target="_blank" rel="noopener">美國出口管制公告</a>
+<a href="https://ustr.gov/" target="_blank" rel="noopener">美國貿易政策</a>
+</div></div>
+</section>
 <section class="section"><h2>持倉關鍵判斷</h2><div class="grid">
 <article class="card"><div class="head"><h3>廣發全球精選股票（QDII）C</h3><span class="pill">全球股票／QDII</span></div><div class="kv"><p><span class="label">基金經理</span><br>李耀柱；以下連結查看基金公司最新頁面及定期報告。</p><p><span class="label">資金流量</span><br>此頁暫無已核對的最新份額變化值；以最新季報更新後再比較申購、贖回與期末份額。</p><p><span class="label">市場觀察</span><br>核對全球主要市場、美元利率與匯率、區域和產業配置；以基金相對基準的表現看經理操作是否仍符合策略。</p><p><span class="label">主要風險</span><br>海外市場波動、匯率、QDII額度與淨值披露時差；公布淨值未必反映最新交易日市場。</p><p><a href="https://www.gffunds.com.cn/funds/?fromSearch=1&fundcode=021277" target="_blank" rel="noopener">廣發基金產品頁 ↗</a></p></div></article>
 <article class="card"><div class="head"><h3>易方達中證人工智能主題ETF聯接A</h3><span class="pill">AI主題／指數聯接</span></div><div class="kv"><p><span class="label">基金經理</span><br>張湛；任職日 2022-03-01（產品資料概要）。</p><p><span class="label">資金流量｜2026 Q3</span><br><span class="flow">A類份額淨增加約 789 萬份</span><br>申購 4.944 億份、贖回 4.865 億份；期初 17.237 億份，淨增加約 0.46%。這是A類份額，不是全基金現金流。</p><p><span class="label">市場觀察</span><br>比較中證人工智能指數與產品淨值、跟蹤誤差；留意成份股估值、盈利兌現、算力／晶片供應鏈與政策周期。</p><p><span class="label">主要風險</span><br>主題集中、估值和景氣波動、指數跟蹤偏差。與數字經濟基金可能持有相似科技公司，需檢查最新完整持倉。</p><p><a href="https://cdn.efunds.com.cn/owch/data/bulletin/20261027/%E6%98%93%E6%96%B9%E8%BE%BE%E4%B8%AD%E8%AF%81%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%BB%E9%A2%98%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%912026%E5%B9%B4%E7%AC%AC3%E5%AD%A3%E5%BA%A6%E6%8A%A5%E5%91%8A.pdf?from=person" target="_blank" rel="noopener">易方達 2026 Q3 報告 ↗</a>　<a href="https://www.efunds.com.cn/fund/012733.shtml" target="_blank" rel="noopener">產品資料 ↗</a></p></div></article>
@@ -28,4 +61,38 @@
 <tr><td>風險與組合</td><td>最大回撤、波動、匯率、重疊曝險是否仍可承受？</td><td>風險來源改變或組合過度集中；結合目標期限和資金用途判斷。</td></tr>
 </tbody></table></div><p class="small">這個模組提供研究框架與監控問題，不會依回撤百分比產生買入／賣出建議。要把分批規劃換算成具體金額，還需知道投資期限、可追加資金和這筆錢的用途。</p></section>
 <footer class="foot"><p>來源與更新：易方達 012733 2026 年第三季度報告；廣發基金 021277 產品頁；國壽安保 020722 產品資料（截至 2026-06 的資料）。資金流與經理資料為報告披露日快照，並非即時資訊。</p><p>投資有風險。本頁用於整理可核對的公開資訊，不構成個人化投資建議。</p></footer>
-</main></body></html>
+</main><script>
+(function(){
+  var fmt=function(n,d){return new Intl.NumberFormat('zh-CN',{minimumFractionDigits:d===undefined?2:d,maximumFractionDigits:d===undefined?2:d}).format(Number(n)||0)};
+  var pct=function(n){return (Number(n)>0?'+':'')+fmt(n,2)+'%'};
+  function addCell(row,value){var td=document.createElement('td');td.textContent=value;row.appendChild(td)}
+  fetch('./weekly_market_data.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('週報資料尚未更新');return r.json()}).then(function(data){
+    document.getElementById('strategy-data-updated').textContent='市場資料截至 '+(data.updated_at||'—')+'；行情來自 Yahoo Finance，宏觀序列來自 FRED。政治與監管事項需人工核對官方公告。';
+    var cards=document.getElementById('strategy-macro-cards');cards.replaceChildren();
+    var macros=data.macro||[];
+    macros.forEach(function(x){
+      var card=document.createElement('article');card.className='strategy-card';
+      var title=document.createElement('h3');title.textContent=x.name;card.appendChild(title);
+      var value=document.createElement('div');value.className='big';value.textContent=fmt(x.value,2)+' '+(x.unit||'');card.appendChild(value);
+      var note=document.createElement('p');note.className='strategy-note';note.textContent='截至 '+(x.date||'—')+'；前次 '+(x.previous_date||'—')+'：'+(Number(x.change)>0?'+':'')+fmt(x.change,2)+' '+(x.unit||'');card.appendChild(note);
+      var meaning=document.createElement('p');meaning.textContent=x.id==='DGS10'?'利率上升可能壓縮高估值成長股的估值空間；同時要看銀行淨息差與信用風險。':x.id==='DTWEXBGS'?'美元變動會影響QDII折算與跨國企業收入，方向需連同基金持倉地區判斷。':'通膨若持續偏高，可能影響利率路徑、企業成本與消費力；單月數據不作結論。';card.appendChild(meaning);cards.appendChild(card)
+    });
+    var mood=((data.market_sentiment||{}).markets)||[];
+    mood.forEach(function(m){
+      var card=document.createElement('article');card.className='strategy-card';
+      var title=document.createElement('h3');title.textContent=m.market+'市場情緒代理';card.appendChild(title);
+      var value=document.createElement('div');value.className='big';value.textContent=m.score==null?'資料不足':m.score+'/100 · '+(m.label||'');card.appendChild(value);
+      var note=document.createElement('p');note.className='strategy-note';note.textContent='資料週 '+(m.date||'—')+'（'+(m.week_status||'週狀態未知')+'）。指數方向、板塊廣度、波動度'+(m.market==='美股'+'、VIX':'')+'的規則代理，不是問卷或預測。';card.appendChild(note);cards.appendChild(card)
+    });
+    var vix=(data.assets||[]).find(function(x){return x.symbol==='^VIX'});
+    if(vix){var card=document.createElement('article');card.className='strategy-card';var title=document.createElement('h3');title.textContent='市場壓力參照：VIX';card.appendChild(title);var val=document.createElement('div');val.className='big';val.textContent=(vix.close==null?'—':fmt(vix.close,2)+' 點');card.appendChild(val);var n=document.createElement('p');n.className='strategy-note';n.textContent='週變化 '+(vix.week_pct==null?'—':pct(vix.week_pct))+'；資料截至 '+(vix.date||'—')+'。VIX反映期權隱含波動，不等於市場必然下跌。';card.appendChild(n);cards.appendChild(card)}
+    var tbody=document.getElementById('strategy-sector-rows');tbody.replaceChildren();
+    var sectors=((data.strategy_cross_check||{}).markets)||[];
+    var wanted=['banks','chemicals','consumer','healthcare','defensive','cyclical'];
+    sectors.forEach(function(m){(m.sectors||[]).slice().sort(function(a,b){return wanted.indexOf(a.group)-wanted.indexOf(b.group)}).forEach(function(x){
+      var tr=document.createElement('tr');addCell(tr,m.market+' · '+x.name);addCell(tr,x.tech_return_13w_pct==null?'—':pct(x.tech_return_13w_pct));addCell(tr,x.sector_return_13w_pct==null?'—':pct(x.sector_return_13w_pct));addCell(tr,x.relative_pp==null?'—':pct(x.relative_pp)+' 個百分點');addCell(tr,x.correlation_13w==null?'—':fmt(x.correlation_13w,2));addCell(tr,String(x.samples||0));var signal=document.createElement('td');var pill=document.createElement('span');pill.className='signal-pill';pill.textContent=x.signal||'資料不足';signal.appendChild(pill);tr.appendChild(signal);tbody.appendChild(tr)
+    })});
+    if(!tbody.children.length){var row=document.createElement('tr');var td=document.createElement('td');td.colSpan=7;td.textContent='目前沒有足夠的共同週行情資料計算板塊同向性。';row.appendChild(td);tbody.appendChild(row)}
+  }).catch(function(err){document.getElementById('strategy-data-updated').textContent='策略交叉資料尚未更新：'+err.message;var body=document.getElementById('strategy-sector-rows');if(body){body.replaceChildren();var tr=document.createElement('tr');var td=document.createElement('td');td.colSpan=7;td.textContent='資料暫時無法載入，請查看持倉看板的跨市場週報。';tr.appendChild(td);body.appendChild(tr)}})
+})();
+</script></body></html>
