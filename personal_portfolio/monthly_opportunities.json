@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "generated_at": null,
-  "status": "research_pending",
-  "status_label": "首份月度研究待發布",
-  "method_note": "基金／ETF與個股各自計分，分數不可跨資產類別直接比較。先核實來源與資料日期，再按類別排序；不代表預期報酬率。",
+  "generated_at": "2026-12-05 20:00 Asia/Taipei",
+  "status": "published",
+  "status_label": "首份月度研究已發布",
+  "method_note": "首份名單以跨市場分散的研究方向組成，並非五項可直接互相比高低的報酬預測。分數按基金／ETF或個股各自框架計算；名單順序是本月觀察順序，不能跨類比較分數。只用公開資料，資訊不足處已降低分數或信心。",
   "scoring_framework": {
     "fund_etf": {
       "capital_flow": 20,
@@ -32,5 +32,279 @@
     "最多五項，未達品質門檻可少於五項",
     "使用公開資料與中性研究語氣，不輸出保證報酬或個人化買賣指令"
   ],
-  "candidates": []
+  "candidates": [
+    {
+      "rank": 1,
+      "name": "NVIDIA",
+      "code": "NVDA",
+      "market": "美股",
+      "asset_type": "stock",
+      "asset_type_label": "個股",
+      "theme": "AI與半導體",
+      "score": 78,
+      "confidence": "中",
+      "data_completeness": 82,
+      "as_of": "2026-11-17（公司第三季財報）",
+      "score_breakdown": {
+        "cash_flow_and_balance_sheet": 85,
+        "revenue_and_earnings_growth": 95,
+        "market_position": 80,
+        "industry_outlook": 85,
+        "capital_flow": 55,
+        "valuation": 45,
+        "risk_and_governance": 55
+      },
+      "score_labels": {
+        "cash_flow_and_balance_sheet": "現金流／資產負債",
+        "revenue_and_earnings_growth": "營收與獲利成長",
+        "market_position": "競爭地位",
+        "industry_outlook": "產業趨勢",
+        "capital_flow": "資金與市場情緒",
+        "valuation": "估值",
+        "risk_and_governance": "風險／治理"
+      },
+      "thesis": "最新季度營收、營業利益與毛利均大幅高於去年同期，AI基礎設施需求仍強；公司財報可提供可核實的成長與現金指標。",
+      "flow_and_industry": "AI加速運算需求和資料中心擴建是主要推力。這裡沒有足以辨認個股買方類別的公開每日資金流資料，不把股價成交量當成機構或政策資金流入。",
+      "fundamentals": "截至2026-10-25季度營收1,158億美元，年增103%；毛利率74.8%，營業利益775億美元，年增115%。現金及約當現金290.89億美元。公司現金流量表可在來源中核對；市場份額未用未驗證的估值替代。",
+      "valuation": "高成長與高毛利已反映市場對未來的期待；本次不以單日價格推導便宜或昂貴，需每月以同一估值口徑重估。",
+      "risks": "客戶資本開支週期、先進晶片供應集中、出口規則變動、競品自研晶片及高預期下的估值波動。",
+      "invalidation": "連續兩季資料中心成長明顯放緩、毛利率快速下滑、應收帳款或庫存增速持續高於營收，或主要市場限制改變需求時重新評估。",
+      "metrics": {},
+      "sources": [
+        {
+          "title": "NVIDIA 2027財年第三季業績公告",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+          "as_of": "2026-11-17"
+        },
+        {
+          "title": "SEC：NVIDIA第三季財務報表",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
+          "as_of": "截至2026-10-25"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "華泰柏瑞滬深300ETF",
+      "code": "510300",
+      "market": "A股",
+      "asset_type": "etf",
+      "asset_type_label": "ETF",
+      "theme": "A股寬基／大型股",
+      "score": 76,
+      "confidence": "中",
+      "data_completeness": 86,
+      "as_of": "份額截至2026-12-04；產品資料概要2026-11-24",
+      "score_breakdown": {
+        "capital_flow": 88,
+        "industry_outlook": 65,
+        "portfolio_or_index_quality": 78,
+        "fees_and_tracking": 75,
+        "valuation": 58,
+        "liquidity": 92,
+        "risk_and_diversification": 68
+      },
+      "score_labels": {
+        "capital_flow": "份額變化代理",
+        "industry_outlook": "市場環境",
+        "portfolio_or_index_quality": "指數／持倉品質",
+        "fees_and_tracking": "費用與追蹤",
+        "valuation": "估值觀察",
+        "liquidity": "流動性",
+        "risk_and_diversification": "分散與風險"
+      },
+      "thesis": "滬深300提供大型A股跨行業敞口，且交易所清算後份額在12月初顯著回升，適合納入A股大盤方向觀察。",
+      "flow_and_industry": "上交所清算後份額從12月3日的55,731,118.77萬份升至12月4日的57,934,388.77萬份，單日增加2,203,270.00萬份。這是ETF份額變化代理，不代表申購人身份，也不是政府資金流入證據。",
+      "fundamentals": "追蹤滬深300指數，覆蓋A股大盤主要行業；基金季度與中期報告可核對成分與追蹤品質，不直接代表單一企業現金流。",
+      "valuation": "未把追蹤指數的指數層面估值與單家公司估值混用；決策前需查看滬深300最新估值分位及基金溢折價。",
+      "risks": "A股大盤仍可能受盈利週期、政策與外部風險影響；寬基份額增加不代表政府或國家隊申購，亦不保證指數上漲。",
+      "invalidation": "份額變化逆轉且指數盈利預期下修、溢價明顯擴大或追蹤偏離惡化時重新比較同類ETF。",
+      "metrics": {
+        "12月3日份額": "55,731,118.77萬份",
+        "12月4日份額": "57,934,388.77萬份",
+        "12月4日單日變化": "+2,203,270.00萬份",
+        "基金淨值": "4.1366元（12月3日申贖清單）"
+      },
+      "sources": [
+        {
+          "title": "上交所：510300基金份額、申贖清單及產品公告",
+          "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=510300",
+          "as_of": "2026-12-04"
+        },
+        {
+          "title": "華泰柏瑞滬深300ETF產品資料概要更新",
+          "url": "https://fund.eastmoney.com/gonggao/510300%2CAN202611231831962823.html",
+          "as_of": "2026-11-24"
+        },
+        {
+          "title": "Morningstar：中國ETF 2026年第三季資金趨勢",
+          "url": "https://global.morningstar.com/en-ea/funds/china-etf-net-inflows-resume-alongside-modest-aum-growth-q3-2026",
+          "as_of": "2026-Q3"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Vanguard S&P 500 ETF",
+      "code": "VOO",
+      "market": "美股",
+      "asset_type": "etf",
+      "asset_type_label": "ETF",
+      "theme": "美股大型股／核心配置",
+      "score": 73,
+      "confidence": "中",
+      "data_completeness": 88,
+      "as_of": "持倉與估值截至2026-09-30；行情截至2026-12-04",
+      "score_breakdown": {
+        "capital_flow": 55,
+        "industry_outlook": 65,
+        "portfolio_or_index_quality": 76,
+        "fees_and_tracking": 94,
+        "valuation": 52,
+        "liquidity": 95,
+        "risk_and_diversification": 66
+      },
+      "score_labels": {
+        "capital_flow": "申贖資料",
+        "industry_outlook": "市場環境",
+        "portfolio_or_index_quality": "指數／持倉品質",
+        "fees_and_tracking": "費用與追蹤",
+        "valuation": "估值觀察",
+        "liquidity": "流動性",
+        "risk_and_diversification": "分散與風險"
+      },
+      "thesis": "以低費用追蹤S&P 500、覆蓋多產業的大型企業，適合作為美股大盤方向觀察；它本身仍含較高科技權重。",
+      "flow_and_industry": "目前引用資料沒有可交叉核實的同日資金流，因此不因近期價格漲跌推斷申購方向。",
+      "fundamentals": "2026-09-30資料列505檔股票；組合盈利成長率24.5%為歷史披露統計口徑。前十大持股占40.6%，資訊科技占39.7%。",
+      "valuation": "同日S&P 500基金本益比24.7倍、市價淨值比5.3倍。這是當時快照，不可延伸當成12月5日估值。",
+      "risks": "前十大集中且科技業比重高；若美國大型成長股估值收縮，指數仍可能同步下跌。美元與美國市場風險也需考慮。",
+      "invalidation": "若指數估值相對盈利持續擴張、科技集中度進一步升高，或費用／追蹤條件不再有優勢，重新比較同類寬基ETF。",
+      "metrics": {
+        "費用率": "0.03%",
+        "持股數": "505",
+        "前十大比重": "40.6%",
+        "資訊科技比重": "39.7%",
+        "本益比": "24.7倍（2026-09-30）",
+        "指數盈利成長率": "24.5%（資料表統計）"
+      },
+      "sources": [
+        {
+          "title": "Vanguard：VOO官方產品與最新行情",
+          "url": "https://advisors.vanguard.com/investments/products/voo/vanguard-sp-500-etf",
+          "as_of": "行情截至2026-11-27"
+        },
+        {
+          "title": "Vanguard：VOO 2026年第三季基金資料表",
+          "url": "https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0968.pdf",
+          "as_of": "2026-09-30"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "State Street Health Care Select Sector SPDR ETF",
+      "code": "XLV",
+      "market": "美股",
+      "asset_type": "etf",
+      "asset_type_label": "ETF",
+      "theme": "醫療保健",
+      "score": 72,
+      "confidence": "中",
+      "data_completeness": 89,
+      "as_of": "基金與指數資料截至2026-12-03",
+      "score_breakdown": {
+        "capital_flow": 50,
+        "industry_outlook": 72,
+        "portfolio_or_index_quality": 77,
+        "fees_and_tracking": 90,
+        "valuation": 62,
+        "liquidity": 87,
+        "risk_and_diversification": 82
+      },
+      "score_labels": {
+        "capital_flow": "申贖資料",
+        "industry_outlook": "產業趨勢",
+        "portfolio_or_index_quality": "持倉品質",
+        "fees_and_tracking": "費用與追蹤",
+        "valuation": "估值觀察",
+        "liquidity": "流動性",
+        "risk_and_diversification": "分散與風險"
+      },
+      "thesis": "醫療保健可作為科技以外的觀察方向；基金涵蓋60檔醫療保健股票，持倉分散程度高於單一公司，但仍有產業集中風險。",
+      "flow_and_industry": "基金管理人截至12月3日公布資產規模約472.6億美元；未取得可核實的同期淨申贖，故該規模不是資金流入證據。",
+      "fundamentals": "基金追蹤醫療保健產業指數；指數估計未來3至5年EPS成長率13.57%，屬指數服務商估算，不是保證。",
+      "valuation": "12月3日指數本益比31.73倍、預估本益比21.48倍；需注意口徑和估值敏感度。",
+      "risks": "藥品定價與監管、臨床試驗失敗、醫療服務成本和大型成分股集中都可能拖累表現；產業ETF不能取代個別研究。",
+      "invalidation": "若盈利預期下修、指數估值擴張但盈利未跟上，或申贖／追蹤品質惡化，重新評估。",
+      "metrics": {
+        "管理資產": "472.62億美元",
+        "持股數": "60",
+        "總費用率": "0.08%",
+        "預估3至5年EPS成長": "13.57%",
+        "指數本益比": "31.73倍",
+        "預估本益比": "21.48倍"
+      },
+      "sources": [
+        {
+          "title": "State Street：XLV基金資料與投資組合統計",
+          "url": "https://www.ssga.com/us/en/intermediary/etfs/state-street-health-care-select-sector-spdr-etf-xlv",
+          "as_of": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "華安黃金ETF",
+      "code": "518880",
+      "market": "A股",
+      "asset_type": "etf",
+      "asset_type_label": "ETF",
+      "theme": "黃金／非股票分散",
+      "score": 66,
+      "confidence": "低",
+      "data_completeness": 70,
+      "as_of": "基金季報截至2026-09-30",
+      "score_breakdown": {
+        "capital_flow": 42,
+        "industry_outlook": 58,
+        "portfolio_or_index_quality": 72,
+        "fees_and_tracking": 72,
+        "valuation": 50,
+        "liquidity": 82,
+        "risk_and_diversification": 74
+      },
+      "score_labels": {
+        "capital_flow": "份額／申贖",
+        "industry_outlook": "市場環境",
+        "portfolio_or_index_quality": "追蹤品質",
+        "fees_and_tracking": "費用與追蹤",
+        "valuation": "估值觀察",
+        "liquidity": "流動性",
+        "risk_and_diversification": "分散與風險"
+      },
+      "thesis": "黃金ETF提供非股票資產方向，可用來觀察投資組合分散；這只基金以國內黃金現貨價格為比較基準。",
+      "flow_and_industry": "管理人第三季報顯示季末份額約118.94億份，但此資料截至9月底，不能視為12月資金流入；需要更新申贖與黃金價格資料後再判斷。",
+      "fundamentals": "黃金ETF不以企業營收、自由現金流或市場份額評估；主要核對現貨跟蹤、基金規模、費用、折溢價和申贖。",
+      "valuation": "沒有企業現金流可供估值；金價對實質利率、美元、央行需求與避險情緒敏感，僅列觀察方向。",
+      "risks": "黃金可能劇烈波動且不產生企業現金流；實質利率上升、美元走強或避險需求回落時，價格可能下跌。",
+      "invalidation": "若跟蹤偏差、折溢價或流動性異常，或宏觀支撐因素改變，重新評估其分散作用。",
+      "metrics": {
+        "第三季末份額": "118.94億份",
+        "跟蹤標的": "國內黃金現貨價格",
+        "資料缺口": "12月份額與現貨價格待更新"
+      },
+      "sources": [
+        {
+          "title": "華安黃金ETF官方產品頁",
+          "url": "https://www.huaan.com.cn/funds/518880/index.shtml",
+          "as_of": "產品規模資料截至2026-06-30"
+        },
+        {
+          "title": "華安黃金ETF 2026年第三季報告",
+          "url": "https://www.huaan.com.cn/upload2010/2026/10/27/005643953_0caec1a4-85b5-3bad-aee1-2445af3c1ffc.pdf",
+          "as_of": "2026-09-30"
+        }
+      ]
+    }
+  ]
 }
