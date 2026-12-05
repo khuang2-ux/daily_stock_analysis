@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "month": "2026-12",
+  "generated_at": null,
+  "status": "research_pending",
+  "status_label": "首份月度研究待發布",
+  "method_note": "基金／ETF與個股各自計分，分數不可跨資產類別直接比較。先核實來源與資料日期，再按類別排序；不代表預期報酬率。",
+  "scoring_framework": {
+    "fund_etf": {
+      "capital_flow": 20,
+      "industry_outlook": 15,
+      "portfolio_or_index_quality": 15,
+      "fees_and_tracking": 15,
+      "valuation": 10,
+      "liquidity": 10,
+      "risk_and_diversification": 15
+    },
+    "stock": {
+      "cash_flow_and_balance_sheet": 20,
+      "revenue_and_earnings_growth": 20,
+      "market_position": 15,
+      "industry_outlook": 15,
+      "capital_flow": 10,
+      "valuation": 10,
+      "risk_and_governance": 10
+    }
+  },
+  "data_rules": [
+    "每項重要數據附來源URL與截至日期",
+    "資料不足或來源互相矛盾時降低完整度與信心，不以推測填值",
+    "ETF資金流與政府資金分開；資金流只能在披露資料支持的範圍內描述",
+    "最多五項，未達品質門檻可少於五項",
+    "使用公開資料與中性研究語氣，不輸出保證報酬或個人化買賣指令"
+  ],
+  "candidates": []
+}
