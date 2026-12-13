@@ -8,9 +8,10 @@ on:
       - "personal_portfolio/**"
       - ".github/workflows/fund-dashboard-pages.yml"
   schedule:
-    # Primary refresh: 23:30 China time; backup refresh catches delayed or missed scheduler events.
-    - cron: "30 15 * * 1-5"
-    - cron: "37 18 * * 1-5"
+    # Re-activate and stagger weekday refreshes away from common top-of-hour load peaks.
+    # China time: 23:23 primary, 03:41 backup (UTC cron is used).
+    - cron: "23 15 * * 1-5"
+    - cron: "41 19 * * 1-5"
 
 permissions:
   contents: read
