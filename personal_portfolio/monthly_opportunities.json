@@ -36,13 +36,69 @@
   "fund_candidates": [
     {
       "rank": 1,
+      "name": "华泰柏瑞沪深300ETF",
+      "code": "510300",
+      "market": "A股",
+      "asset_type": "etf",
+      "asset_type_label": "ETF",
+      "theme": "A股宽基",
+      "score": 75,
+      "confidence": "中",
+      "data_completeness": 88,
+      "as_of": "上交所份额与净值：2026-12-11",
+      "score_breakdown": {
+        "capital_flow": 82,
+        "industry_outlook": 64,
+        "portfolio_or_index_quality": 82,
+        "fees_and_tracking": 77,
+        "valuation": 55,
+        "liquidity": 95,
+        "risk_and_diversification": 68
+      },
+      "score_labels": {
+        "capital_flow": "份额/资金代理",
+        "industry_outlook": "市场环境",
+        "portfolio_or_index_quality": "指数与持仓",
+        "fees_and_tracking": "费用与跟踪",
+        "valuation": "估值",
+        "liquidity": "流动性",
+        "risk_and_diversification": "分散与风险"
+      },
+      "thesis": "沪深300跨行业覆盖大型A股，适合作为衡量宽基风险偏好的参照。它仍受金融、消费、工业及大型科技权重影响，不能替代行业分散分析。",
+      "flow_and_industry": "上交所清算份额由12月10日594.47亿份升至12月11日597.76亿份，单日增加约3.28亿份。份额是申赎代理，不揭示申购主体，更不能据此称为政府资金流入。",
+      "fundamentals": "宽基指数的基本面由成分公司共同决定；应结合指数成分盈利预测、权重集中度与行业分布查看。",
+      "valuation": "本次未核实12月13日沪深300指数PE/PB历史分位；查看最新指数估值及ETF折溢价，避免使用过时数字。",
+      "risks": "大盘盈利周期、地产与信用风险、外部利率和汇率冲击；权重股集中可能使表面上的跨行业分散不足。",
+      "invalidation": "份额增加但成分股盈利预期普遍下修、指数宽度转弱或ETF溢价异常扩大时重新评估。",
+      "metrics": {
+        "12月10日份额": "594.47亿份",
+        "12月11日份额": "597.76亿份",
+        "单日变化": "约+3.28亿份",
+        "12月11日基金单位净值": "4.0932元",
+        "跟踪指数": "沪深300指数"
+      },
+      "sources": [
+        {
+          "title": "上交所：510300基金份额、申赎清单及产品资料",
+          "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=510300",
+          "as_of": "2026-12-11"
+        },
+        {
+          "title": "华泰柏瑞沪深300ETF产品资料",
+          "url": "https://fund.eastmoney.com/gonggao/510300%2CAN202611231831962823.html",
+          "as_of": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "rank": 2,
       "name": "汇添富中证主要消费ETF",
       "code": "159928",
       "market": "A股",
       "asset_type": "etf",
       "asset_type_label": "ETF",
       "theme": "消费",
-      "score": 78,
+      "score": 74,
       "confidence": "中",
       "data_completeness": 86,
       "as_of": "基金份额/持仓：2026-09-30；近期行业催化：2026-12-11",
@@ -101,14 +157,14 @@
       ]
     },
     {
-      "rank": 2,
+      "rank": 3,
       "name": "华宝中证医疗ETF",
       "code": "512170",
       "market": "A股",
       "asset_type": "etf",
       "asset_type_label": "ETF",
       "theme": "医疗",
-      "score": 76,
+      "score": 73,
       "confidence": "中",
       "data_completeness": 89,
       "as_of": "交易所份额：2026-12-11；基金报告：2026-09-30",
@@ -168,14 +224,14 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 4,
       "name": "华宝中证银行ETF",
       "code": "512800",
       "market": "A股",
       "asset_type": "etf",
       "asset_type_label": "ETF",
       "theme": "银行",
-      "score": 73,
+      "score": 70,
       "confidence": "中",
       "data_completeness": 78,
       "as_of": "基金规模/份额：2026-09-30；行情：2026-12-11",
@@ -229,14 +285,14 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 5,
       "name": "鹏华中证细分化工产业主题ETF",
       "code": "159870",
       "market": "A股",
       "asset_type": "etf",
       "asset_type_label": "ETF",
       "theme": "化工",
-      "score": 70,
+      "score": 65,
       "confidence": "中",
       "data_completeness": 72,
       "as_of": "基金三季报：2026-09-30；产品资料：2026-10-26",
@@ -283,62 +339,6 @@
           "as_of": "滚动更新"
         }
       ]
-    },
-    {
-      "rank": 5,
-      "name": "华泰柏瑞沪深300ETF",
-      "code": "510300",
-      "market": "A股",
-      "asset_type": "etf",
-      "asset_type_label": "ETF",
-      "theme": "A股宽基",
-      "score": 69,
-      "confidence": "中",
-      "data_completeness": 88,
-      "as_of": "上交所份额与净值：2026-12-11",
-      "score_breakdown": {
-        "capital_flow": 82,
-        "industry_outlook": 64,
-        "portfolio_or_index_quality": 82,
-        "fees_and_tracking": 77,
-        "valuation": 55,
-        "liquidity": 95,
-        "risk_and_diversification": 68
-      },
-      "score_labels": {
-        "capital_flow": "份额/资金代理",
-        "industry_outlook": "市场环境",
-        "portfolio_or_index_quality": "指数与持仓",
-        "fees_and_tracking": "费用与跟踪",
-        "valuation": "估值",
-        "liquidity": "流动性",
-        "risk_and_diversification": "分散与风险"
-      },
-      "thesis": "沪深300跨行业覆盖大型A股，适合作为衡量宽基风险偏好的参照。它仍受金融、消费、工业及大型科技权重影响，不能替代行业分散分析。",
-      "flow_and_industry": "上交所清算份额由12月10日594.47亿份升至12月11日597.76亿份，单日增加约3.28亿份。份额是申赎代理，不揭示申购主体，更不能据此称为政府资金流入。",
-      "fundamentals": "宽基指数的基本面由成分公司共同决定；应结合指数成分盈利预测、权重集中度与行业分布查看。",
-      "valuation": "本次未核实12月13日沪深300指数PE/PB历史分位；查看最新指数估值及ETF折溢价，避免使用过时数字。",
-      "risks": "大盘盈利周期、地产与信用风险、外部利率和汇率冲击；权重股集中可能使表面上的跨行业分散不足。",
-      "invalidation": "份额增加但成分股盈利预期普遍下修、指数宽度转弱或ETF溢价异常扩大时重新评估。",
-      "metrics": {
-        "12月10日份额": "594.47亿份",
-        "12月11日份额": "597.76亿份",
-        "单日变化": "约+3.28亿份",
-        "12月11日基金单位净值": "4.0932元",
-        "跟踪指数": "沪深300指数"
-      },
-      "sources": [
-        {
-          "title": "上交所：510300基金份额、申赎清单及产品资料",
-          "url": "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=510300",
-          "as_of": "2026-12-11"
-        },
-        {
-          "title": "华泰柏瑞沪深300ETF产品资料",
-          "url": "https://fund.eastmoney.com/gonggao/510300%2CAN202611231831962823.html",
-          "as_of": "2026-11-24"
-        }
-      ]
     }
   ],
   "stock_candidates": [
@@ -350,7 +350,7 @@
       "asset_type": "stock",
       "asset_type_label": "A股股票",
       "theme": "消费／家电",
-      "score": 77,
+      "score": 74,
       "confidence": "中",
       "data_completeness": 91,
       "as_of": "2026年第三季度报告（2026-10-30）",
@@ -400,24 +400,24 @@
     },
     {
       "rank": 2,
-      "name": "迈瑞医疗",
-      "code": "300760",
+      "name": "宁德时代",
+      "code": "300750",
       "market": "A股",
       "asset_type": "stock",
       "asset_type_label": "A股股票",
-      "theme": "医疗器械",
-      "score": 74,
+      "theme": "新能源／动力电池",
+      "score": 73,
       "confidence": "中",
-      "data_completeness": 90,
-      "as_of": "2026年第三季度报告（2026-10-29）",
+      "data_completeness": 89,
+      "as_of": "2026年第三季度报告（2026-10-21）",
       "score_breakdown": {
-        "cash_flow_and_balance_sheet": 83,
-        "revenue_and_earnings_growth": 62,
-        "market_position": 86,
-        "industry_outlook": 76,
+        "cash_flow_and_balance_sheet": 75,
+        "revenue_and_earnings_growth": 88,
+        "market_position": 90,
+        "industry_outlook": 81,
         "capital_flow": 48,
-        "valuation": 54,
-        "risk_and_governance": 72
+        "valuation": 42,
+        "risk_and_governance": 55
       },
       "score_labels": {
         "cash_flow_and_balance_sheet": "现金流/资产负债",
@@ -428,87 +428,36 @@
         "valuation": "估值",
         "risk_and_governance": "风险/治理"
       },
-      "thesis": "医疗设备龙头，现金流仍强但营收增速温和、利润同比承压；近期医疗板块的政策催化应与公司订单及医院采购落地交叉验证。",
-      "flow_and_industry": "医疗服务价格和医保政策变化会影响医院支付与设备采购节奏；没有可靠个股净流入身份数据，因此资金项降低。",
-      "fundamentals": "2026年前三季度营收270.97亿元，同比+4.89%；归母净利润75.64亿元，同比-3.19%；经营活动现金流82.97亿元，同比+14.08%。",
-      "valuation": "PE/PB按最新收盘和TTM口径待核实；医疗设备估值还需考虑医院资本开支与国产替代兑现。",
-      "risks": "医院设备采购周期、招投标延迟、国产同行竞争、集采和应收账款周转；利润下降显示增长质量需跟踪。",
-      "invalidation": "订单/收入持续低于行业增速、利润率下滑且应收账款明显快于营收增长时重新评估。",
+      "thesis": "动力电池龙头，可观察新能源车和储能需求，提供科技/能源转型交叉参考。收入与利润增长强，但营运资金占用扩大、经营现金流下降，需检查增长质量。",
+      "flow_and_industry": "新能源车销量、储能装机、原材料价格和全球产能建设是核心变量；没有足够公开信息识别个股每日买方身份。",
+      "fundamentals": "2026年前三季度营收4421.37亿元，同比+56.19%；归母净利润645.30亿元，同比+31.60%；经营活动现金流616.25亿元，同比-23.60%。",
+      "valuation": "增长预期较高且估值敏感；最新PE/EV与周期化盈利需用12月价格和同一口径复核，本月不填未交叉验证倍数。",
+      "risks": "电池价格竞争、客户集中、原材料价格、产能扩张、海外贸易规则和现金流弱于利润；高成长并不消除估值回撤风险。",
+      "invalidation": "销量/订单减速、毛利率下降、应收或存货增长明显快于收入、经营现金流继续下滑时重新评估。",
       "metrics": {
-        "前三季度营收": "270.97亿元，+4.89%",
-        "归母净利润": "75.64亿元，-3.19%",
-        "经营现金流": "82.97亿元，+14.08%",
-        "跟踪重点": "医院订单、海外收入、应收账款与毛利率",
-        "估值": "12月最新PE/PB待核实"
+        "前三季度营收": "4421.37亿元，+56.19%",
+        "归母净利润": "645.30亿元，+31.60%",
+        "经营现金流": "616.25亿元，-23.60%",
+        "行业份额": "需用最新行业协会月度口径复核，暂不填未经核对数字",
+        "估值": "12月最新PE/EV待核实"
       },
       "sources": [
         {
-          "title": "迈瑞医疗2026年第三季度报告（巨潮资讯）",
-          "url": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225645489.PDF#page=1",
-          "as_of": "2026-10-29"
+          "title": "宁德时代2026年第三季度报告（深交所）",
+          "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-10-21/0b788700-eb1b-45d1-a7a9-c6e5646b386b.PDF#page=3",
+          "as_of": "2026-10-21"
         }
       ]
     },
     {
       "rank": 3,
-      "name": "招商银行",
-      "code": "600036",
-      "market": "A股",
-      "asset_type": "stock",
-      "asset_type_label": "A股股票",
-      "theme": "银行",
-      "score": 72,
-      "confidence": "中",
-      "data_completeness": 90,
-      "as_of": "2026年第三季度报告（2026-10-31）",
-      "score_breakdown": {
-        "cash_flow_and_balance_sheet": 77,
-        "revenue_and_earnings_growth": 70,
-        "market_position": 84,
-        "industry_outlook": 65,
-        "capital_flow": 50,
-        "valuation": 68,
-        "risk_and_governance": 68
-      },
-      "score_labels": {
-        "cash_flow_and_balance_sheet": "现金流/资产负债",
-        "revenue_and_earnings_growth": "营收与利润",
-        "market_position": "竞争位置",
-        "industry_outlook": "行业趋势",
-        "capital_flow": "资金与情绪",
-        "valuation": "估值",
-        "risk_and_governance": "风险/治理"
-      },
-      "thesis": "作为零售银行代表，适合观察银行板块盈利、息差和风险资产质量；可作为科技与消费之外的行业参照，但不等于低风险资产。",
-      "flow_and_industry": "前三季度净利息收入同比增长5.83%，有利于观察息差变化；公开资料未证实个股逐日主流资金身份，不据此标注资金流入。",
-      "fundamentals": "2026年前三季度营业收入2648.52亿元，同比+5.34%；归母净利润1164.76亿元，同比+2.38%；年化ROAA 1.16%、ROAE 13.49%，分别同比下降0.06和0.47个百分点。",
-      "valuation": "以银行股需结合PB、股息率、净息差及资产质量，不使用未核实的最新PE/PB倍数；12月价格口径待核实。",
-      "risks": "净息差、房地产与地方融资平台风险、信用成本、消费贷质量、监管资本要求和盈利增速放缓。",
-      "invalidation": "不良率/信用成本上升、净息差进一步下滑或ROE持续下降时重新评估估值与分红可持续性。",
-      "metrics": {
-        "前三季度营收": "2648.52亿元，+5.34%",
-        "归母净利润": "1164.76亿元，+2.38%",
-        "净利息收入": "1693.79亿元，+5.83%",
-        "年化ROAE": "13.49%，同比-0.47个百分点",
-        "估值": "12月最新PB与股息率待核实"
-      },
-      "sources": [
-        {
-          "title": "招商银行2026年第三季度报告（巨潮资讯）",
-          "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225649239.PDF#page=4",
-          "as_of": "2026-10-31"
-        }
-      ]
-    },
-    {
-      "rank": 4,
       "name": "万华化学",
       "code": "600309",
       "market": "A股",
       "asset_type": "stock",
       "asset_type_label": "A股股票",
       "theme": "化工",
-      "score": 71,
+      "score": 72,
       "confidence": "中",
       "data_completeness": 91,
       "as_of": "2026年第三季度报告（2026-10-27）",
@@ -552,25 +501,25 @@
       ]
     },
     {
-      "rank": 5,
-      "name": "宁德时代",
-      "code": "300750",
+      "rank": 4,
+      "name": "迈瑞医疗",
+      "code": "300760",
       "market": "A股",
       "asset_type": "stock",
       "asset_type_label": "A股股票",
-      "theme": "新能源／动力电池",
-      "score": 69,
+      "theme": "医疗器械",
+      "score": 71,
       "confidence": "中",
-      "data_completeness": 89,
-      "as_of": "2026年第三季度报告（2026-10-21）",
+      "data_completeness": 90,
+      "as_of": "2026年第三季度报告（2026-10-29）",
       "score_breakdown": {
-        "cash_flow_and_balance_sheet": 75,
-        "revenue_and_earnings_growth": 88,
-        "market_position": 90,
-        "industry_outlook": 81,
+        "cash_flow_and_balance_sheet": 83,
+        "revenue_and_earnings_growth": 62,
+        "market_position": 86,
+        "industry_outlook": 76,
         "capital_flow": 48,
-        "valuation": 42,
-        "risk_and_governance": 55
+        "valuation": 54,
+        "risk_and_governance": 72
       },
       "score_labels": {
         "cash_flow_and_balance_sheet": "现金流/资产负债",
@@ -581,24 +530,75 @@
         "valuation": "估值",
         "risk_and_governance": "风险/治理"
       },
-      "thesis": "动力电池龙头，可观察新能源车和储能需求，提供科技/能源转型交叉参考。收入与利润增长强，但营运资金占用扩大、经营现金流下降，需检查增长质量。",
-      "flow_and_industry": "新能源车销量、储能装机、原材料价格和全球产能建设是核心变量；没有足够公开信息识别个股每日买方身份。",
-      "fundamentals": "2026年前三季度营收4421.37亿元，同比+56.19%；归母净利润645.30亿元，同比+31.60%；经营活动现金流616.25亿元，同比-23.60%。",
-      "valuation": "增长预期较高且估值敏感；最新PE/EV与周期化盈利需用12月价格和同一口径复核，本月不填未交叉验证倍数。",
-      "risks": "电池价格竞争、客户集中、原材料价格、产能扩张、海外贸易规则和现金流弱于利润；高成长并不消除估值回撤风险。",
-      "invalidation": "销量/订单减速、毛利率下降、应收或存货增长明显快于收入、经营现金流继续下滑时重新评估。",
+      "thesis": "医疗设备龙头，现金流仍强但营收增速温和、利润同比承压；近期医疗板块的政策催化应与公司订单及医院采购落地交叉验证。",
+      "flow_and_industry": "医疗服务价格和医保政策变化会影响医院支付与设备采购节奏；没有可靠个股净流入身份数据，因此资金项降低。",
+      "fundamentals": "2026年前三季度营收270.97亿元，同比+4.89%；归母净利润75.64亿元，同比-3.19%；经营活动现金流82.97亿元，同比+14.08%。",
+      "valuation": "PE/PB按最新收盘和TTM口径待核实；医疗设备估值还需考虑医院资本开支与国产替代兑现。",
+      "risks": "医院设备采购周期、招投标延迟、国产同行竞争、集采和应收账款周转；利润下降显示增长质量需跟踪。",
+      "invalidation": "订单/收入持续低于行业增速、利润率下滑且应收账款明显快于营收增长时重新评估。",
       "metrics": {
-        "前三季度营收": "4421.37亿元，+56.19%",
-        "归母净利润": "645.30亿元，+31.60%",
-        "经营现金流": "616.25亿元，-23.60%",
-        "行业份额": "需用最新行业协会月度口径复核，暂不填未经核对数字",
-        "估值": "12月最新PE/EV待核实"
+        "前三季度营收": "270.97亿元，+4.89%",
+        "归母净利润": "75.64亿元，-3.19%",
+        "经营现金流": "82.97亿元，+14.08%",
+        "跟踪重点": "医院订单、海外收入、应收账款与毛利率",
+        "估值": "12月最新PE/PB待核实"
       },
       "sources": [
         {
-          "title": "宁德时代2026年第三季度报告（深交所）",
-          "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-10-21/0b788700-eb1b-45d1-a7a9-c6e5646b386b.PDF#page=3",
-          "as_of": "2026-10-21"
+          "title": "迈瑞医疗2026年第三季度报告（巨潮资讯）",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225645489.PDF#page=1",
+          "as_of": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "招商银行",
+      "code": "600036",
+      "market": "A股",
+      "asset_type": "stock",
+      "asset_type_label": "A股股票",
+      "theme": "银行",
+      "score": 70,
+      "confidence": "中",
+      "data_completeness": 90,
+      "as_of": "2026年第三季度报告（2026-10-31）",
+      "score_breakdown": {
+        "cash_flow_and_balance_sheet": 77,
+        "revenue_and_earnings_growth": 70,
+        "market_position": 84,
+        "industry_outlook": 65,
+        "capital_flow": 50,
+        "valuation": 68,
+        "risk_and_governance": 68
+      },
+      "score_labels": {
+        "cash_flow_and_balance_sheet": "现金流/资产负债",
+        "revenue_and_earnings_growth": "营收与利润",
+        "market_position": "竞争位置",
+        "industry_outlook": "行业趋势",
+        "capital_flow": "资金与情绪",
+        "valuation": "估值",
+        "risk_and_governance": "风险/治理"
+      },
+      "thesis": "作为零售银行代表，适合观察银行板块盈利、息差和风险资产质量；可作为科技与消费之外的行业参照，但不等于低风险资产。",
+      "flow_and_industry": "前三季度净利息收入同比增长5.83%，有利于观察息差变化；公开资料未证实个股逐日主流资金身份，不据此标注资金流入。",
+      "fundamentals": "2026年前三季度营业收入2648.52亿元，同比+5.34%；归母净利润1164.76亿元，同比+2.38%；年化ROAA 1.16%、ROAE 13.49%，分别同比下降0.06和0.47个百分点。",
+      "valuation": "以银行股需结合PB、股息率、净息差及资产质量，不使用未核实的最新PE/PB倍数；12月价格口径待核实。",
+      "risks": "净息差、房地产与地方融资平台风险、信用成本、消费贷质量、监管资本要求和盈利增速放缓。",
+      "invalidation": "不良率/信用成本上升、净息差进一步下滑或ROE持续下降时重新评估估值与分红可持续性。",
+      "metrics": {
+        "前三季度营收": "2648.52亿元，+5.34%",
+        "归母净利润": "1164.76亿元，+2.38%",
+        "净利息收入": "1693.79亿元，+5.83%",
+        "年化ROAE": "13.49%，同比-0.47个百分点",
+        "估值": "12月最新PB与股息率待核实"
+      },
+      "sources": [
+        {
+          "title": "招商银行2026年第三季度报告（巨潮资讯）",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225649239.PDF#page=4",
+          "as_of": "2026-10-31"
         }
       ]
     }
