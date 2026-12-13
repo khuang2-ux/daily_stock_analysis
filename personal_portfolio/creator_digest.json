@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "awaiting_credentials",
+  "status_label": "等待一次性设置 API 密钥",
+  "generated_at": null,
+  "week_start": null,
+  "week_end": null,
+  "summary": null,
+  "common_themes": [],
+  "disagreements": [],
+  "sectors_to_watch": [],
+  "cross_check_prompts": [],
+  "videos": [],
+  "errors": [],
+  "setup_note": "请在仓库 Settings → Secrets and variables → Actions 添加 YOUTUBE_API_KEY 与 GEMINI_API_KEY。之后每周一自动运行，也可在 Actions → Creator opinion digest → Run workflow 手动启动。"
+}
