@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "source_note": "已核对的公开 YouTube 试行频道，不是全平台排名；仅用可取得的公开字幕，不保存全文。每频道最多3条/周，全体最多20条。",
+  "channels": [
+    {
+      "name": "第一财经",
+      "channel_id": "UClXK6t0YRCD9LG67N9DhMGw",
+      "handle": "@yicai2154",
+      "focus": [
+        "A股",
+        "行业",
+        "宏观"
+      ]
+    },
+    {
+      "name": "都业华｜缠中说禅",
+      "channel_id": "UC4psLoVnI8mD3L-HwIZe7EA",
+      "handle": "@duyehua",
+      "focus": [
+        "A股",
+        "市场分析"
+      ],
+      "note": "仅公开影片"
+    },
+    {
+      "name": "陈雨墨·公信财经",
+      "channel_id": "UCTjr0i-seJtkUJoDI0mcKaw",
+      "handle": "@gertz1974",
+      "focus": [
+        "A股",
+        "基金",
+        "宏观"
+      ]
+    },
+    {
+      "name": "财经冷眼",
+      "channel_id": "UCn9_KbNANeyYREePe8YA2DA",
+      "handle": "@caijingfenxi",
+      "focus": [
+        "宏观",
+        "国际市场",
+        "地缘政治"
+      ]
+    }
+  ]
+}
