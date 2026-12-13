@@ -1,0 +1,55 @@
+name: Creator opinion digest
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Monday 08:40 China time; process the previous seven days.
+    - cron: "40 0 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: creator-opinion-digest
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required secrets
+        id: secrets
+        env:
+          YOUTUBE_API_KEY: \${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$YOUTUBE_API_KEY" ] || [ -z "$GEMINI_API_KEY" ]; then
+            echo "::notice::Add YOUTUBE_API_KEY and GEMINI_API_KEY in repository Actions secrets."
+            echo "Configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Configured=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.secrets.outputs.Configured == 'true'
+        with:
+          python-version: "3.12"
+      - name: Install transcript reader
+        if: steps.secrets.outputs.Configured == 'true'
+        run: pip install -r personal_portfolio/requirements-creator-digest.txt
+      - name: Generate digest
+        if: steps.secrets.outputs.Configured == 'true'
+        env:
+          YOUTUBE_API_KEY: \${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+        run: python personal_portfolio/refresh_creator_digest.py
+      - name: Commit updated dashboard data
+        if: steps.secrets.outputs.Configured == 'true'
+        run: |
+          if git diff --quiet -- personal_portfolio/creator_digest.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add personal_portfolio/creator_digest.json
+          git commit -m "chore: refresh weekly creator opinion digest"
+          git push
