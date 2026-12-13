@@ -21,8 +21,8 @@ jobs:
       - name: Check required secrets
         id: secrets
         env:
-          YOUTUBE_API_KEY: \${{ secrets.YOUTUBE_API_KEY }}
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -z "$YOUTUBE_API_KEY" ] || [ -z "$GEMINI_API_KEY" ]; then
             echo "::notice::Add YOUTUBE_API_KEY and GEMINI_API_KEY in repository Actions secrets."
@@ -40,8 +40,8 @@ jobs:
       - name: Generate digest
         if: steps.secrets.outputs.Configured == 'true'
         env:
-          YOUTUBE_API_KEY: \${{ secrets.YOUTUBE_API_KEY }}
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-2.5-flash
         run: python personal_portfolio/refresh_creator_digest.py
       - name: Commit updated dashboard data
